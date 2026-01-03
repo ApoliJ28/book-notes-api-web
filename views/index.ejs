@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+
+<main>
+    <section class="action-bar">
+        <span class="book-count">
+            <% if (locals.books) { %>
+                Total leídos: <%= books.length %>
+            <% } else { %>
+                Total leídos: 0
+            <% } %>
+        </span>
+        <a href="/add" class="btn btn-primary">+ Agregar Nuevo Libro</a>
+    </section>
+
+    <section class="book-list">
+        <% if (locals.books && books.length > 0) { %>
+            
+            <% books.forEach(book => { %>
+                <article class="book-card">
+                    <div class="book-cover">
+                        <% if (book.isbn) { %>
+                            <img src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-M.jpg" alt="Portada de <%= book.title %>" loading="lazy">
+                        <% } else { %>
+                            <img src="https://via.placeholder.com/130x200?text=No+Cover" alt="Sin portada">
+                        <% } %>
+                    </div>
+
+                    <div class="book-info">
+                        <h2 class="book-title"><%= book.title %></h2>
+                        <h3 class="book-author">por <%= book.author %></h3>
+
+                        <div class="book-meta">
+                            <span>📅 Leído: <%= new Date(book.date_read).toLocaleDateString() %></span>
+                            <span class="rating">★ <%= book.rating %>/10</span>
+                        </div>
+
+                        <div class="book-review">
+                            <p><%= book.review %></p>
+                        </div>
+
+                        <div class="book-actions">
+                            <a href="/edit/<%= book.id %>" class="btn btn-secondary">Editar</a>
+                            
+                            <form action="/delete/<%= book.id %>" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-danger" onclick="return confirm('¿Estás seguro de eliminar este libro?')">Eliminar</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            <% }); %>
+
+        <% } else { %>
+            <div style="text-align: center; padding: 50px; color: #888;">
+                <p>Aún no hay libros en tu estantería.</p>
+                <p>Haz clic en el botón azul para agregar el primero.</p>
+            </div>
+        <% } %>
+    </section>
+</main>
+
+<%- include('partials/footer') %>
